@@ -1,0 +1,181 @@
+/* ===== CONFIG: pon aquí tus imágenes (rutas). Vacío = placeholder ===== */
+const IMG = { araki: '', poster: '', hero: '', texto: 'img/fondocta.jpg' };
+const TBG_OP = .4, TBG_OP_MOVIL = .28; /* opacidad máxima del fondo: escritorio / móvil */
+const PARTES = [
+    ['Parte 1: Phantom Blood', 'Dio Brando se une a la familia Joestar '],
+    ['Parte 2: Battle Tendency', 'Joseph Joestar y los Hombres Pilar.'],
+    ['Parte 3: Stardust Crusaders', 'Viaje a Egipto para derrotar a DIO. Nacen los Stands.'],
+    ['Parte 4: Diamond Is Unbreakable', 'Josuke Higashikata en la ciudad de Morioh.'],
+    ['Parte 5: Golden Wind', 'Giorno Giovanna y la mafia italiana.'],
+    ['Parte 6: Stone Ocean', 'Jolyne Cujoh en prisión.'],
+    ['Parte 7: Steel Ball Run', 'La carrera a caballo a través de Estados Unidos.'],
+    ['Parte 8: JoJolion', 'Misterio en Morioh tras el gran terremoto.'],
+    ['Parte 9: The JOJOLands', 'Nueva historia ambientada en Hawái.']];
+
+/* ===== MODALES: contenido de cada modal (uno por parte). Todo es opcional: vacío = placeholder ===== */
+const MODALES = [
+    /* Parte 1 */ {
+        titulo: 'Phantom Blood',                  /* vacío = usa el título de la carta */
+        portada: '../img/portada-modal1.webp',                 /* ej: 'img/p1/portada.jpg' */
+        fondo: '../img/fondo-modal1.webp',                   /* imagen de fondo del modal, ej: 'img/p1/fondo.jpg' */
+        fondoOp: .15,                /* opacidad del fondo (0 a 1) */
+        fondoPos: 'center',          /* encuadre: 'center', 'left center', '20% center'... */
+        descripcion: [`
+            <p>Ambientada en la Inglaterra de finales del siglo XIX, Phantom Blood narra la rivalidad entre Jonathan Joestar, un joven noble de buen corazón, y su ambicioso y cruel hermano adoptivo, Dio Brando. 
+                Dio busca arruinar la vida de Jonathan y adueñarse de la fortuna familiar; para lograrlo, utiliza una misteriosa máscara de piedra antigua que lo transforma en un poderoso vampiro inmortal.
+                Para hacerle frente, Jonathan entrena en el Hamon (un arte marcial basado en la respiración que canaliza energía solar) bajo la guía de William Anthonio Zeppeli. 
+                Tras una dura batalla donde derrotan a los secuaces de Dio, la historia culmina en un trágico viaje en barco hacia América, donde Jonathan se sacrifica para acabar con la cabeza de Dio y salvar a su amada Erina, sentando las bases de la larga maldición de la familia Joestar
+            </p> 
+            `],  //Mirar estilos del txt          /* un texto por párrafo: ['Párrafo 1', 'Párrafo 2'] (admite HTML: <b>, <a>...) */
+        galeria: ['../img/modal-galeria1.jpg', '../img/modal-galeria2.jpg', '../img/modal-galeria3.jpg', ]                  /* imágenes: ['img/p1/v1.jpg', 'img/p1/v2.jpg', ...] */
+    },
+    /* Parte 2 */ {},
+    /* Parte 3 */ {},
+    /* Parte 4 */ {},
+    /* Parte 5 */ {},
+    /* Parte 6 */ {},
+    /* Parte 7 */ {},
+    /* Parte 8 */ {},
+    /* Parte 9 */ {}
+];
+
+/* fondo de cada carta: un índice por parte (0 = Parte 1, 1 = Parte 2...). Vacío = placeholder gris */
+const FONDOS = [];
+FONDOS[0] = 'img/phantomblood.webp';
+/* FONDOS[1] = 'img/battletendency.webp'; */
+/* FONDOS[2] = 'img/stardustcrusaders.webp'; */
+const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
+const LOGO = document.getElementById('logoimg').src;
+const INFL = [['Moda'], ['Escultura'], ['Cine'], ['Pintura'], ['Música']];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ph = (i, t, k) => `<div class="ph ${k || ''}" style="--b:hsl(${i * 47 % 360} 45% 32%)">${t}</div>`;
+if (IMG.hero) $('#collage').style.background = `url(${IMG.hero}) center/cover`;
+$$('[data-k]').forEach(e => { const u = IMG[e.dataset.k]; if (u) { e.style.backgroundImage = `url(${u})`; e.textContent = '' } });
+
+/* ===== Cartas de partes ===== */
+const track = $('#track');
+PARTES.forEach((p, i) => {
+    const c = document.createElement('li'); c.className = 'card';
+    c.innerHTML = `<div class="img ph" aria-hidden="true" style="--b:hsl(${i * 47 % 360} 35% 28%)">${FONDOS[i] ? '' : i + 1}</div><img class="plogo" src="${LOGOS[i] || LOGO}" alt=""><div class="t"><h3><button type="button" class="cbtn" aria-haspopup="dialog">${p[0]}</button></h3><p>${p[1]}</p></div>`;
+    /* imagen de fondo propia de cada carta */
+    if (FONDOS[i]) { $('.img', c).style.backgroundImage = `url("${FONDOS[i]}")`; c.classList.add('has-img') }
+    c.onclick = () => openModal(i);
+    track.append(c)
+});
+/* rueda controla el desplazamiento horizontal con el ratón encima */
+track.addEventListener('wheel', e => {
+    const max = track.scrollWidth - track.clientWidth, d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if ((d > 0 && track.scrollLeft < max - 1) || (d < 0 && track.scrollLeft > 0)) { e.preventDefault(); track.scrollLeft += d }
+}, { passive: false });
+
+/* ===== Modal ===== */
+const modal = $('#modal'), min = $('.in', modal); let rvObs, lastFocus;
+/* capa de fondo del modal (imagen opcional, se controla desde MODALES) */
+const mbg = document.createElement('div'); mbg.className = 'mbg'; mbg.setAttribute('aria-hidden', 'true'); modal.prepend(mbg);
+function openModal(i) {
+    const p = PARTES[i], m = MODALES[i] || {};
+    const titulo = m.titulo || p[0];
+    const desc = (m.descripcion && m.descripcion.length) ? m.descripcion : [p[1], 'DESCRIPCIÓN: aquí va el texto completo de la parte, personajes, Stands y contexto.'];
+    const gal = (m.galeria && m.galeria.length) ? m.galeria : [null, null, null];
+    const cover = m.portada ? `<img class="mimg" src="${m.portada}" alt="Portada de ${titulo}">` : ph(i, 'PORTADA ' + (i + 1), 'cover');
+    const items = gal.map((it, n) => {
+        const src = it && it.src || it, alt = it && it.alt || `${titulo}: imagen ${n + 1}`;
+        return src ? `<img class="rv mimg" src="${src}" alt="${alt}" loading="lazy" decoding="async">` : `<div class="rv ph" style="--b:hsl(${(i + (n + 1) * 3) * 47 % 360} 45% 32%)">Vol. ${(i + n + 1) % 9 + 1}</div>`
+    }).join('');
+    mbg.style.backgroundImage = m.fondo ? `url("${m.fondo}")` : 'none';
+    mbg.style.opacity = m.fondo ? (m.fondoOp ?? .15) : 0;
+    mbg.style.backgroundPosition = m.fondoPos || 'center';
+    min.innerHTML = `<article class="mtop"><figure class="cover rv l${m.portada ? ' has-img' : ''}">${cover}<figcaption class="sr">Portada de ${titulo}</figcaption></figure>
+ <div class="box rv r"><h2 id="mtitle">${titulo}</h2>${desc.map(t => `<p>${t}</p>`).join('')}</div></article>
+ <h3 class="rv">GALERÍA</h3><div class="gal">${items}</div>`;
+    lastFocus = document.activeElement; document.body.classList.add('lock'); modal.scrollTop = 0; modal.classList.add('on');
+    modal.removeAttribute('aria-hidden'); modal.setAttribute('aria-labelledby', 'mtitle'); $('.x', modal).focus({ preventScroll: true });
+    rvObs && rvObs.disconnect();
+    rvObs = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { root: modal, threshold: .15 });
+    $$('.rv', modal).forEach(e => rvObs.observe(e));
+}
+function closeModal() { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }) }
+$('.x', modal).onclick = closeModal;
+addEventListener('keydown', e => e.key === 'Escape' && closeModal());
+
+/* ===== Influencias ===== */
+const bars = $('#bars');
+INFL.forEach((n, i) => {
+    const b = document.createElement('li'); b.className = 'bar';
+    b.innerHTML = `<div class="face ph" aria-hidden="true" style="--b:hsl(${i * 70 + 300} 30% 22%)"></div><div class="lbl" aria-hidden="true">${n[0]}</div><button type="button" class="bbtn" aria-expanded="false" aria-label="Abrir influencia: ${n[0]}"></button>
+ <button class="x" aria-label="Cerrar">✕</button>
+ <div class="open"><div class="grid4">${[0, 1, 2, 3].map(k => ph(i * 4 + k, 'Img ' + (k + 1))).join('')}</div>
+ <article class="desc"><h3>${n[0]}</h3><p>DESCRIPCIÓN de la influencia de ${n[0].toLowerCase()} en JoJo's.</p></article></div>`;
+    b.onclick = e => { if (!b.classList.contains('open')) { $$('.bar').forEach(o => { o !== b && o.classList.add('shrink', 'sib') }); b.classList.add('open'); $('.bbtn', b).setAttribute('aria-expanded', 'true') } };
+    $('.x', b).onclick = e => { e.stopPropagation(); $$('.bar').forEach(o => o.classList.remove('open', 'shrink', 'sib')); $$('.bbtn').forEach(x => x.setAttribute('aria-expanded', 'false')) };
+    bars.append(b)
+});
+
+/* ===== Footer ゴゴゴ ===== */
+const gg = $('#gogogo');
+for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span'); s.textContent = 'ゴ';
+    s.style.left = (i * 7.2 + Math.random() * 3) + '%'; s.style.top = (Math.random() * 130) + 'px';
+    s.style.rotate = (-15 + Math.random() * 30) + 'deg'; s.dataset.s = .4 + Math.random(); gg.append(s)
+}
+
+/* ===== Texto reactivo por letras ===== */
+const rp = $('#reactive'), txt = rp.textContent; rp.textContent = '';
+const letters = [];
+txt.split(' ').forEach((w, wi, arr) => {
+    const ws = document.createElement('span'); ws.className = 'w';
+    [...w].forEach(ch => {
+        const c = document.createElement('span'); c.className = 'c'; c.textContent = ch;
+        c.dataset.x = (Math.random() - .5) * 500; c.dataset.y = (Math.random() - .5) * 400; c.dataset.r = (Math.random() - .5) * 160;
+        ws.append(c); letters.push(c)
+    });
+    rp.append(ws); if (wi < arr.length - 1) rp.append(' ')
+});
+rp.querySelectorAll('.w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+const srt = document.createElement('span'); srt.className = 'sr'; srt.textContent = txt; rp.prepend(srt);
+
+/* ===== Reveal general (aparece/desaparece) ===== */
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)), { threshold: .2 });
+$$('#araki .rv').forEach(e => io.observe(e));
+
+/* ===== Bucle de scroll ===== */
+const hero = $('#hero'), collage = $('#collage'), logo = $('#logo'), veil = $('#veil'), cue = $('#cue'),
+    texto = $('#texto'),
+    tbg = $('#tbg-in'),
+    infl = $('#infl'), barEls = $$('.bar'), gspans = $$('#gogogo span');
+/* imagen de fondo de la sección de texto (la posición y el tamaño se controlan en el CSS con .img) */
+if (IMG.texto) { tbg.style.backgroundImage = `url("${IMG.texto}")`; tbg.classList.add('img') }
+function prog(el) { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)) }
+let tick = false;
+function update() {
+    tick = false;
+    /* hero: fondo aparece, logo se reduce y desaparece; parallax */
+    const p = prog(hero);
+    collage.style.opacity = clamp(p * 1.6);
+    collage.style.transform = `translateY(${-p * 12}%) scale(${1 + p * .1})`;
+    veil.style.opacity = clamp(p * 2);
+    const s = 1 - clamp(p * 1.5);
+    logo.style.transform = `scale(${s})`; logo.style.opacity = s; cue.style.opacity = .7 * (1 - clamp(p * 5));
+    /* texto: letras se unen/separan según posición en la sección */
+    const r = texto.getBoundingClientRect(), t = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight * .6);
+    const sc = clamp(Math.abs(t) * 1.4 - .15);
+    /* fondo del texto: aparece/desaparece con el scroll + parallax (solo el fondo) */
+    tbg.style.opacity = (innerWidth < 800 ? TBG_OP_MOVIL : TBG_OP) * clamp(1 - Math.abs(t) * 1.1);
+    tbg.style.transform = `translateY(${-clamp(t, -1, 1) * 8}%)`;
+    letters.forEach((c, i) => {
+        const k = clamp(sc * 1.3 - (i % 7) * .03);
+        c.style.transform = `translate(${c.dataset.x * k}px,${c.dataset.y * k}px) rotate(${c.dataset.r * k}deg)`; c.style.opacity = 1 - k
+    });
+    /* influencias: barras suben/bajan una a una */
+    const q = prog(infl);
+    barEls.forEach((b, i) => {
+        const v = clamp((q * 1.5 - i * .15) / .25);
+        const dir = i % 2 ? -1 : 1; b.style.transform = `translateY(${(1 - v) * dir * 120}%)`; b.style.opacity = v
+    });
+    /* footer ゴゴゴ */
+    const fr = gg.getBoundingClientRect(), fv = clamp(1 - fr.top / innerHeight);
+    gspans.forEach(e => { e.style.transform = `translateY(${(1 - fv) * 80 * e.dataset.s}px)`; e.style.opacity = fv });
+}
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update) } }, { passive: true });
+addEventListener('resize', update); update();
