@@ -16,8 +16,8 @@ const PARTES = [
 const MODALES = [
     /* Parte 1 */ {
         titulo: 'Phantom Blood',                  /* vacío = usa el título de la carta */
-        portada: '../img/portada-modal1.webp',                 /* ej: 'img/p1/portada.jpg' */
-        fondo: '../img/fondo-modal1.webp',                   /* imagen de fondo del modal, ej: 'img/p1/fondo.jpg' */
+        portada: 'img/portada-modal1.webp',                 /* ej: 'img/p1/portada.jpg' */
+        fondo: 'img/fondo-modal1.webp',                   /* imagen de fondo del modal, ej: 'img/p1/fondo.jpg' */
         fondoOp: .15,                /* opacidad del fondo (0 a 1) */
         fondoPos: 'center',          /* encuadre: 'center', 'left center', '20% center'... */
         descripcion: [`
@@ -27,10 +27,43 @@ const MODALES = [
                 Tras una dura batalla donde derrotan a los secuaces de Dio, la historia culmina en un trágico viaje en barco hacia América, donde Jonathan se sacrifica para acabar con la cabeza de Dio y salvar a su amada Erina, sentando las bases de la larga maldición de la familia Joestar
             </p> 
             `],  //Mirar estilos del txt          /* un texto por párrafo: ['Párrafo 1', 'Párrafo 2'] (admite HTML: <b>, <a>...) */
-        galeria: ['../img/modal-galeria1.jpg', '../img/modal-galeria2.jpg', '../img/modal-galeria3.jpg', ]                  /* imágenes: ['img/p1/v1.jpg', 'img/p1/v2.jpg', ...] */
+        galeria: ['img/modal-galeria1.jpg', 'img/modal-galeria2.jpg', 'img/modal-galeria-3.jpg',]                  /* imágenes: ['img/p1/v1.jpg', 'img/p1/v2.jpg', ...] */
     },
-    /* Parte 2 */ {},
-    /* Parte 3 */ {},
+    /* Parte 2 */ {
+        titulo: 'Battle Tendency',
+        portada: 'img/modal-galeriabt-1.jpeg',
+        fondo: 'img/modal-galeriabt-8.jpg',
+        fondoOp: .15,
+        fondoPos: 'center',
+        descripcion: [`
+                <p>
+                 Battle Tendency sigue a Joseph Joestar, el ingenioso y rebelde nieto de Jonathan, 
+                 quien debe dominar su habilidad natural con el Hamon cuando despiertan los Hombres del Pilar (Kars, Esidisi y Wamuu), 
+                 unos seres milenarios que buscan la Piedra Roja de Aja para volverse inmunes al sol y dominar el mundo. Junto a su rival y amigo Caesar Zeppeli y bajo el 
+                 duro entrenamiento de la maestra Lisa Lisa, Joseph se enfrenta a estas amenazas en combates donde su astucia vale más que la fuerza bruta, 
+                 culminando en una batalla final contra Kars como el "ser definitivo" al que logra derrotar expulsándolo al espacio exterior
+                </p>
+            `],
+            galeria: ['img/modal-galeriabt-7.jpg','img/modal-galeriabt-4.jpg','img/modal-galeriabt-6.jpg']
+
+    },
+    /* Parte 3 */ {
+        titulo:"Stardust Crusaders",
+        portada:"img/modal-galeriaSC-2.jpg",
+        fondo:"img/modal-galeriaSC.png",
+        fondoOp: .15,
+        fondoPos: 'center',
+        descripcion:[`
+            <p>
+                JoJo's Bizarre Adventure: Stardust Crusaders es la tercera parte de la saga creada por Hirohiko Araki, ambientada a finales de la década de 1980. La historia sigue a Jotaro Kujo, un joven japonés que descubre haber desarrollado un poder sobrenatural llamado Stand tras el inesperado regreso de DIO, el archienemigo inmortal de su familia. 
+                Debido a que esta maldición pone en peligro mortal la vida de su madre, Holly, Jotaro se embarca en una peligrosa odisea de 50 días desde Tokio hasta El Cairo junto a su abuelo Joseph Joestar y un grupo de aliados con habilidades únicas. 
+                A lo largo del viaje, deberán enfrentarse a decenas de asesinos enviados por DIO en combates estratégicos que definen el sistema de poderes característico de la franquicia
+            
+            </p>
+            
+            `],
+            galeria: ['img/modal-galeriaSC-4.png', 'img/modal-galeriaSC-6.png','img/modal-galeriaSC-5.png']
+    },
     /* Parte 4 */ {},
     /* Parte 5 */ {},
     /* Parte 6 */ {},
@@ -42,8 +75,9 @@ const MODALES = [
 /* fondo de cada carta: un índice por parte (0 = Parte 1, 1 = Parte 2...). Vacío = placeholder gris */
 const FONDOS = [];
 FONDOS[0] = 'img/phantomblood.webp';
-/* FONDOS[1] = 'img/battletendency.webp'; */
-/* FONDOS[2] = 'img/stardustcrusaders.webp'; */
+FONDOS[1] = 'img/modal-galeriabt.jpg';
+FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
+
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
 const INFL = [['Moda'], ['Escultura'], ['Cine'], ['Pintura'], ['Música']];
