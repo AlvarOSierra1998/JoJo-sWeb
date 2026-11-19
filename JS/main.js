@@ -44,16 +44,16 @@ const MODALES = [
                  culminando en una batalla final contra Kars como el "ser definitivo" al que logra derrotar expulsándolo al espacio exterior
                 </p>
             `],
-            galeria: ['img/modal-galeriabt-7.jpg','img/modal-galeriabt-4.jpg','img/modal-galeriabt-6.jpg']
+        galeria: ['img/modal-galeriabt-7.jpg', 'img/modal-galeriabt-4.jpg', 'img/modal-galeriabt-6.jpg']
 
     },
     /* Parte 3 */ {
-        titulo:"Stardust Crusaders",
-        portada:"img/modal-galeriaSC-2.jpg",
-        fondo:"img/modal-galeriaSC.png",
+        titulo: "Stardust Crusaders",
+        portada: "img/modal-galeriaSC-2.jpg",
+        fondo: "img/modal-galeriaSC.png",
         fondoOp: .15,
         fondoPos: 'center',
-        descripcion:[`
+        descripcion: [`
             <p>
                 JoJo's Bizarre Adventure: Stardust Crusaders es la tercera parte de la saga creada por Hirohiko Araki, ambientada a finales de la década de 1980. La historia sigue a Jotaro Kujo, un joven japonés que descubre haber desarrollado un poder sobrenatural llamado Stand tras el inesperado regreso de DIO, el archienemigo inmortal de su familia. 
                 Debido a que esta maldición pone en peligro mortal la vida de su madre, Holly, Jotaro se embarca en una peligrosa odisea de 50 días desde Tokio hasta El Cairo junto a su abuelo Joseph Joestar y un grupo de aliados con habilidades únicas. 
@@ -62,9 +62,13 @@ const MODALES = [
             </p>
             
             `],
-            galeria: ['img/modal-galeriaSC-4.png', 'img/modal-galeriaSC-6.png','img/modal-galeriaSC-5.png']
+        galeria: ['img/modal-galeriaSC-4.png', 'img/modal-galeriaSC-6.png', 'img/modal-galeriaSC-5.png']
     },
-    /* Parte 4 */ {},
+    /* Parte 4 */ {
+        titulo: "Diamond Is Unbreakable",
+        portada: "img/modal-galeriaDU-2.jpg"
+
+    },
     /* Parte 5 */ {},
     /* Parte 6 */ {},
     /* Parte 7 */ {},
@@ -77,6 +81,7 @@ const FONDOS = [];
 FONDOS[0] = 'img/phantomblood.webp';
 FONDOS[1] = 'img/modal-galeriabt.jpg';
 FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
+FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
