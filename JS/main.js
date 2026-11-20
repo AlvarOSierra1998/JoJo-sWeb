@@ -94,7 +94,23 @@ const MODALES = [
             `],
             galeria: ['img/modal-galeriaGW-6.jpg', 'img/modal-galeriaGW-7.jpg', 'img/modal-galeriaGW-8.jpg']
     },
-    /* Parte 6 */ {},
+    /* Parte 6 */ {
+        titulo: "Stone Ocean",
+        portada: "img/modal-galeriaSO.jpg",
+        fondo: "img/modal-galeriaSO-3.jpg",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [`
+            <p>
+                Florida, 2011. La vida de Jolyne Cujoh se desmorona cuando es incriminada injustamente por un accidente mortal y condenada a quince años en la brutal prisión de máxima seguridad Green Dolphin Street. 
+                Sin embargo, su encarcelamiento no es casualidad: es el cebo de una trampa mortal diseñada por el padre Enrico Pucci, un fanático seguidor del difunto DIO. Al despertar un misterioso poder espiritual llamado Stone Free gracias a un amuleto enviado por su distanciado padre, Jotaro Kujo, Jolyne descubre que el verdadero objetivo de Pucci es robar los recuerdos y el alma de Jotaro para descifrar el secreto definitivo de DIO y llevar a la humanidad hacia un "nuevo paraíso". 
+                Acorralada entre rejas y rodeada de asesinos con habilidades sobrenaturales, Jolyne deberá forjar alianzas desesperadas con otros reclusos y luchar contra el mismísimo destino antes de que el plan del sacerdote reinicie el universo entero.
+
+            </p>
+            
+            `],
+            galeria: ['img/modal-galeriaSO-4.jpg','img/modal-galeriaSO-5.jpg','img/modal-galeriaSO-6.jpg']
+    },
     /* Parte 7 */ {},
     /* Parte 8 */ {},
     /* Parte 9 */ {}
@@ -106,7 +122,8 @@ FONDOS[0] = 'img/phantomblood.webp';
 FONDOS[1] = 'img/modal-galeriabt.jpg';
 FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
 FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
-FONDOS[4] = 'img/modal-galeriaGW-1.jpg'
+FONDOS[4] = 'img/modal-galeriaGW-1.jpg';
+FONDOS[5] = 'img/modal-galeriaSO-2.jpg';
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
