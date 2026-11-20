@@ -77,7 +77,7 @@ const MODALES = [
                 </p>
             
             `],
-            galeria: ['img/modal-galeriaDU-4.jpg','img/modal-galeriaDU-5.jpg','img/modal-galeriaDU-6.jpg']
+        galeria: ['img/modal-galeriaDU-4.jpg', 'img/modal-galeriaDU-5.jpg', 'img/modal-galeriaDU-6.jpg']
 
     },
     /* Parte 5 */ {
@@ -92,7 +92,7 @@ const MODALES = [
                     Tras descubrir que el líder de la organización, Diavolo, busca asesinar a su propia hija Trish Una, Giorno y su equipo se rebelan y emprenden una huida por el país. La historia culmina en Roma con una desesperada batalla por la Flecha Réquiem, un artefacto que otorga un poder absoluto a su Stand (Gold Experience Requiem) para derrotar a Diavolo y reformar la mafia desde dentro
                 </p>
             `],
-            galeria: ['img/modal-galeriaGW-6.jpg', 'img/modal-galeriaGW-7.jpg', 'img/modal-galeriaGW-8.jpg']
+        galeria: ['img/modal-galeriaGW-6.jpg', 'img/modal-galeriaGW-7.jpg', 'img/modal-galeriaGW-8.jpg']
     },
     /* Parte 6 */ {
         titulo: "Stone Ocean",
@@ -109,9 +109,24 @@ const MODALES = [
             </p>
             
             `],
-            galeria: ['img/modal-galeriaSO-4.jpg','img/modal-galeriaSO-5.jpg','img/modal-galeriaSO-6.jpg']
+        galeria: ['img/modal-galeriaSO-4.jpg', 'img/modal-galeriaSO-5.jpg', 'img/modal-galeriaSO-6.jpg']
     },
-    /* Parte 7 */ {},
+    /* Parte 7 */ {
+        titulo: "Steel Ball Run",
+        portada: "img/modal-galeriaSBR-2.jpg",
+        fondo: "img/modal-galeriaSBR-3.jpg",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [`
+            <p>
+            En el Estados Unidos de 1890, un grupo de jinetes se embarca en la carrera de caballos más peligrosa del mundo sin saber que sus vidas dependen de una conspiración divina.
+            Johnny Joestar es un exjinete prodigio que lo perdió todo tras quedar parapléjico. Su única esperanza de volver a caminar aparece cuando conoce a Gyro Zeppeli, un misterioso corredor extranjero que domina unas esferas de acero con un poder sobrenatural capaz de devolverle brevemente la movilidad. Decidido a descubrir su secreto, Johnny se inscribe junto a él en la Steel Ball Run: una travesía mortal de 6.000 kilómetros desde San Diego hasta Nueva York con un premio de 50 millones de dólares.
+            Sin embargo, la competición es solo una tapadera. 
+            Detrás del evento se esconde el presidente de los Estados Unidos, Funny Valentine, quien utiliza a los corredores como peones para rastrear las reliquias dispersas de un cadáver sagrado que otorga poderes extraordinarios. A medida que avanzan por tierras salvajes y se enfrentan a asesinos implacables, Johnny y Gyro deberán dominar sus nuevas habilidades para sobrevivir y evitar que el presidente obtenga un poder capaz de condenar al resto del mundo.
+            </p>
+            `],
+        galeria: ['img/modal-galeriaSBR-6.webp', 'img/modal-galeriaSBR-7.jpg', 'img/modal-galeriaSBR-8.jpg']
+    },
     /* Parte 8 */ {},
     /* Parte 9 */ {}
 ];
@@ -124,6 +139,8 @@ FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
 FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
 FONDOS[4] = 'img/modal-galeriaGW-1.jpg';
 FONDOS[5] = 'img/modal-galeriaSO-2.jpg';
+FONDOS[6] = 'img/modal-galeriaSBR.jpg';
+
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;

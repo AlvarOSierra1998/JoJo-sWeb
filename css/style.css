@@ -785,6 +785,8 @@ footer {
     font-weight: 700
 }
 
+
+
 @media(max-width:800px) {
     #tbg-in.img {
         background-position: 16% center
@@ -807,6 +809,7 @@ footer {
         padding: 1.1rem
     }
 
+    
     #modal .rv.l,
     #modal .rv.r {
         transform: translateY(40px)
