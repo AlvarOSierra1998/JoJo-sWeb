@@ -66,10 +66,34 @@ const MODALES = [
     },
     /* Parte 4 */ {
         titulo: "Diamond Is Unbreakable",
-        portada: "img/modal-galeriaDU-2.jpg"
+        portada: "img/modal-galeriaDU-2.jpg",
+        fondo: "img/modal-galeriaDU-3.jpg",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [`
+                <p>
+                    En 1999, en el aparentemente tranquilo pueblo costero japonés de Morioh, Jotaro Kujo localiza a Josuke Higashikata, el hijo ilegítimo de su abuelo Joseph Joestar y usuario del Stand reparador Crazy Diamond, para advertirle sobre una oleada de nuevos usuarios de Stands despertados por una misteriosa flecha antigua. 
+                    Lo que empieza como una investigación para recuperar el arco y la flecha de manos de criminales locales pronto une a Josuke con aliados como Koichi Hirose, Okuyasu Nijimura y el mangaka Rohan Kishibe, hasta que descubren una amenaza mucho más oscura escondida a plena vista: Yoshikage Kira, un metódico asesino en serie que lleva una vida ordinaria mientras mata mujeres con su Stand explosivo Killer Queen, obligando al grupo a unir fuerzas en una carrera contrarreloj para desenmascararlo y proteger su hogar.   
+                </p>
+            
+            `],
+            galeria: ['img/modal-galeriaDU-4.jpg','img/modal-galeriaDU-5.jpg','img/modal-galeriaDU-6.jpg']
 
     },
-    /* Parte 5 */ {},
+    /* Parte 5 */ {
+        titulo: "Golden Wind",
+        portada: "img/modal-galeriaGW-2.jpg",
+        fondo: "img/modal-galeriaGW-10.webp",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [`
+                <p>
+                    Ambientada en la Italia de 2001, Golden Wind sigue a Giorno Giovanna, el hijo de DIO, en su misión de infiltrarse en la mafia Passione junto al capo Bruno Bucciarati para detener el tráfico de drogas. 
+                    Tras descubrir que el líder de la organización, Diavolo, busca asesinar a su propia hija Trish Una, Giorno y su equipo se rebelan y emprenden una huida por el país. La historia culmina en Roma con una desesperada batalla por la Flecha Réquiem, un artefacto que otorga un poder absoluto a su Stand (Gold Experience Requiem) para derrotar a Diavolo y reformar la mafia desde dentro
+                </p>
+            `],
+            galeria: ['img/modal-galeriaGW-6.jpg', 'img/modal-galeriaGW-7.jpg', 'img/modal-galeriaGW-8.jpg']
+    },
     /* Parte 6 */ {},
     /* Parte 7 */ {},
     /* Parte 8 */ {},
@@ -82,6 +106,7 @@ FONDOS[0] = 'img/phantomblood.webp';
 FONDOS[1] = 'img/modal-galeriabt.jpg';
 FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
 FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
+FONDOS[4] = 'img/modal-galeriaGW-1.jpg'
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
