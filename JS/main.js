@@ -130,7 +130,7 @@ const MODALES = [
     /* Parte 8 */ {
         titulo: "JoJolion",
         portada: "img/modal-galeriaJL-6.jpg",
-        fondo: "img/modal-galeriaJL-7.jpg",
+        fondo: "img/modal-galeriaJL-7.png",
         fondoOp: .15,
         fondoPos: "center",
         descripcion: [
@@ -155,7 +155,8 @@ FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
 FONDOS[4] = 'img/modal-galeriaGW-1.jpg';
 FONDOS[5] = 'img/modal-galeriaSO-2.jpg';
 FONDOS[6] = 'img/modal-galeriaSBR.jpg';
-FONDOS[7] = 'img/modal-galeriaJL.jpg'
+FONDOS[7] = 'img/modal-galeriaJL.jpg';
+FONDOS[8] = 'img/modal-galeriaJLA-3.jpg';
 
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
