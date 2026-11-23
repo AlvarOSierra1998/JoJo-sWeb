@@ -168,7 +168,7 @@ footer {
     inset: -15% 0;
     opacity: 0;
     will-change: transform, opacity;
-    background-image: url("../img/jjbafondo.png");
+    background-image: url("../img/jjbafondo.webp");
     background-size: cover;
     background-blend-mode: difference
 }

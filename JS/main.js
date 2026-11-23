@@ -1,5 +1,5 @@
 /* ===== CONFIG:  aquí VAN LAS imágenes (rutas). Vacío = placeholder ===== */
-const IMG = { araki: '', poster: '', hero: '', texto: 'img/fondocta.jpg' };
+const IMG = { araki: '', poster: '', hero: '', texto: 'img/fondocta.webp' };
 const TBG_OP = .4, TBG_OP_MOVIL = .28; /* opacidad máxima del fondo: escritorio / móvil */
 const PARTES = [
     ['Parte 1: Phantom Blood', 'Dio Brando se une a la familia Joestar '],
@@ -16,8 +16,8 @@ const PARTES = [
 const MODALES = [
     /* Parte 1 */ {
         titulo: 'Phantom Blood',                  /* vacío = usa el título de la carta */
-        portada: 'img/portada-modal1.webp',                 /* ej: 'img/p1/portada.jpg' */
-        fondo: 'img/fondo-modal1.webp',                   /* imagen de fondo del modal, ej: 'img/p1/fondo.jpg' */
+        portada: 'img/portada-modal1.webp',                 /* ej: 'img/p1/portada.webp' */
+        fondo: 'img/fondo-modal1.webp',                   /* imagen de fondo del modal, ej: 'img/p1/fondo.webp' */
         fondoOp: .15,                /* opacidad del fondo (0 a 1) */
         fondoPos: 'center',          /* encuadre: 'center', 'left center', '20% center'... */
         descripcion: [`
@@ -27,12 +27,12 @@ const MODALES = [
                 Tras una dura batalla donde derrotan a los secuaces de Dio, la historia culmina en un trágico viaje en barco hacia América, donde Jonathan se sacrifica para acabar con la cabeza de Dio y salvar a su amada Erina, sentando las bases de la larga maldición de la familia Joestar
             </p> 
             `],  //Mirar estilos del txt          /* un texto por párrafo: ['Párrafo 1', 'Párrafo 2'] (admite HTML: <b>, <a>...) */
-        galeria: ['img/modal-galeria1.jpg', 'img/modal-galeria2.jpg', 'img/modal-galeria-3.jpg',]                  /* imágenes: ['img/p1/v1.jpg', 'img/p1/v2.jpg', ...] */
+        galeria: ['img/modal-galeria1.webp', 'img/modal-galeria2.webp', 'img/modal-galeria-3.webp',]                  /* imágenes: ['img/p1/v1.webp', 'img/p1/v2.webp', ...] */
     },
     /* Parte 2 */ {
         titulo: 'Battle Tendency',
-        portada: 'img/modal-galeriabt-1.jpeg',
-        fondo: 'img/modal-galeriabt-8.jpg',
+        portada: 'img/modal-galeriabt-1.webp',
+        fondo: 'img/modal-galeriabt-8.webp',
         fondoOp: .15,
         fondoPos: 'center',
         descripcion: [`
@@ -44,13 +44,13 @@ const MODALES = [
                  culminando en una batalla final contra Kars como el "ser definitivo" al que logra derrotar expulsándolo al espacio exterior
                 </p>
             `],
-        galeria: ['img/modal-galeriabt-7.jpg', 'img/modal-galeriabt-4.jpg', 'img/modal-galeriabt-6.jpg']
+        galeria: ['img/modal-galeriabt-7.webp', 'img/modal-galeriabt-4.webp', 'img/modal-galeriabt-6.webp']
 
     },
     /* Parte 3 */ {
         titulo: "Stardust Crusaders",
-        portada: "img/modal-galeriaSC-2.jpg",
-        fondo: "img/modal-galeriaSC.png",
+        portada: "img/modal-galeriaSC-2.webp",
+        fondo: "img/modal-galeriaSC.webp",
         fondoOp: .15,
         fondoPos: 'center',
         descripcion: [`
@@ -62,12 +62,12 @@ const MODALES = [
             </p>
             
             `],
-        galeria: ['img/modal-galeriaSC-4.png', 'img/modal-galeriaSC-6.png', 'img/modal-galeriaSC-5.png']
+        galeria: ['img/modal-galeriaSC-4.webp', 'img/modal-galeriaSC-6.webp', 'img/modal-galeriaSC-5.webp']
     },
     /* Parte 4 */ {
         titulo: "Diamond Is Unbreakable",
-        portada: "img/modal-galeriaDU-2.jpg",
-        fondo: "img/modal-galeriaDU-3.jpg",
+        portada: "img/modal-galeriaDU-2.webp",
+        fondo: "img/modal-galeriaDU-3.webp",
         fondoOp: .15,
         fondoPos: "center",
         descripcion: [`
@@ -77,12 +77,12 @@ const MODALES = [
                 </p>
             
             `],
-        galeria: ['img/modal-galeriaDU-4.jpg', 'img/modal-galeriaDU-5.jpg', 'img/modal-galeriaDU-6.jpg']
+        galeria: ['img/modal-galeriaDU-4.webp', 'img/modal-galeriaDU-5.webp', 'img/modal-galeriaDU-6.webp']
 
     },
     /* Parte 5 */ {
         titulo: "Golden Wind",
-        portada: "img/modal-galeriaGW-2.jpg",
+        portada: "img/modal-galeriaGW-2.webp",
         fondo: "img/modal-galeriaGW-10.webp",
         fondoOp: .15,
         fondoPos: "center",
@@ -92,12 +92,12 @@ const MODALES = [
                     Tras descubrir que el líder de la organización, Diavolo, busca asesinar a su propia hija Trish Una, Giorno y su equipo se rebelan y emprenden una huida por el país. La historia culmina en Roma con una desesperada batalla por la Flecha Réquiem, un artefacto que otorga un poder absoluto a su Stand (Gold Experience Requiem) para derrotar a Diavolo y reformar la mafia desde dentro
                 </p>
             `],
-        galeria: ['img/modal-galeriaGW-6.jpg', 'img/modal-galeriaGW-7.jpg', 'img/modal-galeriaGW-8.jpg']
+        galeria: ['img/modal-galeriaGW-6.webp', 'img/modal-galeriaGW-7.webp', 'img/modal-galeriaGW-8.webp']
     },
     /* Parte 6 */ {
         titulo: "Stone Ocean",
-        portada: "img/modal-galeriaSO.jpg",
-        fondo: "img/modal-galeriaSO-3.jpg",
+        portada: "img/modal-galeriaSO.webp",
+        fondo: "img/modal-galeriaSO-3.webp",
         fondoOp: .15,
         fondoPos: "center",
         descripcion: [`
@@ -109,12 +109,12 @@ const MODALES = [
             </p>
             
             `],
-        galeria: ['img/modal-galeriaSO-4.jpg', 'img/modal-galeriaSO-5.jpg', 'img/modal-galeriaSO-6.jpg']
+        galeria: ['img/modal-galeriaSO-4.webp', 'img/modal-galeriaSO-5.webp', 'img/modal-galeriaSO-6.webp']
     },
     /* Parte 7 */ {
         titulo: "Steel Ball Run",
-        portada: "img/modal-galeriaSBR-2.jpg",
-        fondo: "img/modal-galeriaSBR-3.jpg",
+        portada: "img/modal-galeriaSBR-2.webp",
+        fondo: "img/modal-galeriaSBR-3.webp",
         fondoOp: .15,
         fondoPos: "center",
         descripcion: [`
@@ -125,12 +125,12 @@ const MODALES = [
             Detrás del evento se esconde el presidente de los Estados Unidos, Funny Valentine, quien utiliza a los corredores como peones para rastrear las reliquias dispersas de un cadáver sagrado que otorga poderes extraordinarios. A medida que avanzan por tierras salvajes y se enfrentan a asesinos implacables, Johnny y Gyro deberán dominar sus nuevas habilidades para sobrevivir y evitar que el presidente obtenga un poder capaz de condenar al resto del mundo.
             </p>
             `],
-        galeria: ['img/modal-galeriaSBR-6.webp', 'img/modal-galeriaSBR-7.jpg', 'img/modal-galeriaSBR-8.jpg']
+        galeria: ['img/modal-galeriaSBR-6.webp', 'img/modal-galeriaSBR-7.webp', 'img/modal-galeriaSBR-8.webp']
     },
     /* Parte 8 */ {
         titulo: "JoJolion",
-        portada: "img/modal-galeriaJL-6.jpg",
-        fondo: "img/modal-galeriaJL-7.png",
+        portada: "img/modal-galeriaJL-6.webp",
+        fondo: "img/modal-galeriaJL-7.webp",
         fondoOp: .15,
         fondoPos: "center",
         descripcion: [
@@ -141,25 +141,46 @@ const MODALES = [
                 Con el objetivo de obtener una variante injertada llamada la Nueva Locacaca para salvar a su madre biológica de una letal enfermedad de piedra heredada —la misma maldición que atormenta a los Higashikata—, Josuke deberá desentrañar los oscuros secretos de su familia adoptiva y enfrentarse en una carrera contrarreloj al líder de la organización, Tooru, cuyo Stand Wonder of U desata calamidades mortales contra cualquiera que intente perseguirlo.
             </p>`
         ],
-        galeria: ['img/modal-galeriaJL-3.jpg', 'img/modal-galeriaJL-4.jpg', 'img/modal-galeriaJL-5.jpg']
+        galeria: ['img/modal-galeriaJL-3.webp', 'img/modal-galeriaJL-4.webp', 'img/modal-galeriaJL-5.webp']
     },
-    /* Parte 9 */ {}
+    /* Parte 9 */ {
+        titulo: "The JoJolands",
+        portada: "img/modal-galeriaJLA-7.webp",
+        fondo: "img/modal-galeriaJLA-6.webp",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [
+            `
+            <p>
+                En Hawái, a inicios de los 2020, Jodio Joestar, 
+                un adolescente de 15 años y pequeño gánster de Oahu junto a su hermano Dragona Joestar, 
+                trabaja para la jefa de su escuela y jefa local de la mafia, Meryl Mei Qi, cuyo objetivo es volverse millonario dominando los "mecanismos" del mundo; la historia arranca cuando la pandilla —completada con el kleptómano 
+                Paco Laburantes y Usagi Alohaoe— roba un diamante de 6 millones a la villa del mangaka Rohan Kishibe en la isla de Hawái, pero en el proceso descubre una misteriosa Roca de Lava (Lava Rock) capaz de atraer hacia su portador cualquier objeto de valor que toque, 
+                lo que desata una cadena de persecuciones y alianzas: primero enfrentan al grupo Wild Cat Size en la selva, luego a los agentes Bobby Jean y Lulu enviados por Hacca Howler, actual cabeza de la empresa Howler, una corporación que genera riqueza generacional gracias a un método ancestral para crear 
+                Rocas de Lava artificialmente usando un crucifijo de fulgurita y rayos sobre lava, y el conflicto escala cuando la Roca de Lava es usada para despojar a Howler de sus activos y se descubre un esquema de deudas por miles de millones detrás, llevando a Jodio y su equipo a confrontar tanto al banco Dolphin como 
+                a la propia familia Howler en una lucha por el control de la riqueza en Hawái
+            </p>
+
+            `
+        ],
+        galeria: ['img/modal-galeriaJLA-9.webp','img/modal-galeriaJLA-10.webp','img/modal-galeriaJLA-11.webp']
+    }
 ];
 
 /* fondo de cada carta: un índice por parte (0 = Parte 1, 1 = Parte 2...). Vacío = placeholder gris */
 const FONDOS = [];
 FONDOS[0] = 'img/phantomblood.webp';
-FONDOS[1] = 'img/modal-galeriabt.jpg';
-FONDOS[2] = 'img/modal-galeriaSC-3.jpg';
-FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
-FONDOS[4] = 'img/modal-galeriaGW-1.jpg';
-FONDOS[5] = 'img/modal-galeriaSO-2.jpg';
-FONDOS[6] = 'img/modal-galeriaSBR.jpg';
-FONDOS[7] = 'img/modal-galeriaJL.jpg';
-FONDOS[8] = 'img/modal-galeriaJLA-3.jpg';
+FONDOS[1] = 'img/modal-galeriabt.webp';
+FONDOS[2] = 'img/modal-galeriaSC-3.webp';
+FONDOS[3] = 'img/modal-galeriaDU-1.webp';
+FONDOS[4] = 'img/modal-galeriaGW-1.webp';
+FONDOS[5] = 'img/modal-galeriaSO-2.webp';
+FONDOS[6] = 'img/modal-galeriaSBR.webp';
+FONDOS[7] = 'img/modal-galeriaJL.webp';
+FONDOS[8] = 'img/modal-galeriaJLA-8.webp';
 
 
-const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */
+const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.webp', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
 const INFL = [['Moda'], ['Escultura'], ['Cine'], ['Pintura'], ['Música']];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -172,7 +193,7 @@ $$('[data-k]').forEach(e => { const u = IMG[e.dataset.k]; if (u) { e.style.backg
 const track = $('#track');
 PARTES.forEach((p, i) => {
     const c = document.createElement('li'); c.className = 'card';
-    c.innerHTML = `<div class="img ph" aria-hidden="true" style="--b:hsl(${i * 47 % 360} 35% 28%)">${FONDOS[i] ? '' : i + 1}</div><img class="plogo" src="${LOGOS[i] || LOGO}" alt=""><div class="t"><h3><button type="button" class="cbtn" aria-haspopup="dialog">${p[0]}</button></h3><p>${p[1]}</p></div>`;
+    c.innerHTML = `<div class="img ph" aria-hidden="true" style="--b:hsl(${i * 47 % 360} 35% 28%)">${FONDOS[i] ? '' : i + 1}</div><img class="plogo" src="${LOGOS[i] || LOGO}" alt="" loading="lazy"><div class="t"><h3><button type="button" class="cbtn" aria-haspopup="dialog">${p[0]}</button></h3><p>${p[1]}</p></div>`;
     /* imagen de fondo propia de cada carta */
     if (FONDOS[i]) { $('.img', c).style.backgroundImage = `url("${FONDOS[i]}")`; c.classList.add('has-img') }
     c.onclick = () => openModal(i);
@@ -193,7 +214,7 @@ function openModal(i) {
     const titulo = m.titulo || p[0];
     const desc = (m.descripcion && m.descripcion.length) ? m.descripcion : [p[1], 'DESCRIPCIÓN: aquí va el texto completo de la parte, personajes, Stands y contexto.'];
     const gal = (m.galeria && m.galeria.length) ? m.galeria : [null, null, null];
-    const cover = m.portada ? `<img class="mimg" src="${m.portada}" alt="Portada de ${titulo}">` : ph(i, 'PORTADA ' + (i + 1), 'cover');
+    const cover = m.portada ? `<img class="mimg" src="${m.portada}" alt="Portada de ${titulo}" loading="lazy">` : ph(i, 'PORTADA ' + (i + 1), 'cover');
     const items = gal.map((it, n) => {
         const src = it && it.src || it, alt = it && it.alt || `${titulo}: imagen ${n + 1}`;
         return src ? `<img class="rv mimg" src="${src}" alt="${alt}" loading="lazy" decoding="async">` : `<div class="rv ph" style="--b:hsl(${(i + (n + 1) * 3) * 47 % 360} 45% 32%)">Vol. ${(i + n + 1) % 9 + 1}</div>`
