@@ -127,7 +127,22 @@ const MODALES = [
             `],
         galeria: ['img/modal-galeriaSBR-6.webp', 'img/modal-galeriaSBR-7.jpg', 'img/modal-galeriaSBR-8.jpg']
     },
-    /* Parte 8 */ {},
+    /* Parte 8 */ {
+        titulo: "JoJolion",
+        portada: "img/modal-galeriaJL-6.jpg",
+        fondo: "img/modal-galeriaJL-7.jpg",
+        fondoOp: .15,
+        fondoPos: "center",
+        descripcion: [
+            `
+            <p>
+                Ambientada en 2011 en una versión alternativa de la ciudad costera de Morioh tras el terremoto de Tōhoku, JoJolion sigue la historia de Josuke Higashikata, un joven amnésico rescatado cerca de unas misteriosas formaciones terrestres llamadas los «Ojos de Muro» y adoptado por la acaudalada familia Higashikata. 
+                Mientras investiga su pasado, Josuke descubre que es el resultado de una fusión biológica provocada por el poder de «intercambio equivalente» de esa tierra, lo que lo involucra en una peligrosa conspiración liderada por los Humanos de Roca, una especie secreta que trafica con la fruta Locacaca, capaz de curar cualquier dolencia a cambio de petrificar otra parte del cuerpo. 
+                Con el objetivo de obtener una variante injertada llamada la Nueva Locacaca para salvar a su madre biológica de una letal enfermedad de piedra heredada —la misma maldición que atormenta a los Higashikata—, Josuke deberá desentrañar los oscuros secretos de su familia adoptiva y enfrentarse en una carrera contrarreloj al líder de la organización, Tooru, cuyo Stand Wonder of U desata calamidades mortales contra cualquiera que intente perseguirlo.
+            </p>`
+        ],
+        galeria: ['img/modal-galeriaJL-3.jpg', 'img/modal-galeriaJL-4.jpg', 'img/modal-galeriaJL-5.jpg']
+    },
     /* Parte 9 */ {}
 ];
 
