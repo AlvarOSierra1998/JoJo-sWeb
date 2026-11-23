@@ -1,4 +1,4 @@
-/* ===== CONFIG: pon aquí tus imágenes (rutas). Vacío = placeholder ===== */
+/* ===== CONFIG:  aquí VAN LAS imágenes (rutas). Vacío = placeholder ===== */
 const IMG = { araki: '', poster: '', hero: '', texto: 'img/fondocta.jpg' };
 const TBG_OP = .4, TBG_OP_MOVIL = .28; /* opacidad máxima del fondo: escritorio / móvil */
 const PARTES = [
@@ -140,6 +140,7 @@ FONDOS[3] = 'img/modal-galeriaDU-1.jpg';
 FONDOS[4] = 'img/modal-galeriaGW-1.jpg';
 FONDOS[5] = 'img/modal-galeriaSO-2.jpg';
 FONDOS[6] = 'img/modal-galeriaSBR.jpg';
+FONDOS[7] = 'img/modal-galeriaJL.jpg'
 
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.png', ... (vacío = logo general) */

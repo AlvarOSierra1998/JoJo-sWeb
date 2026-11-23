@@ -5,11 +5,10 @@
     --violet: #6b3fa0;
     --gap: clamp(16px, 4vw, 48px);
     --paper: #fff;
-    /* color de fondo de las secciones claras */
     --paper-img: none;
-    /* imagen opcional, ej: url('fondo.jpg') */
     --paper-op: .12;
-    /* opacidad de la imagen */
+    /* longitud del fundido entre secciones (efecto "niebla") */
+    --fade: 160px
 }
 
 #araki::before,
@@ -38,7 +37,9 @@ footer>* {
 }
 
 html {
-    scroll-behavior: auto
+    scroll-behavior: auto;
+    overflow-x: clip;
+    max-width: 100%
 }
 
 body {
@@ -47,11 +48,6 @@ body {
     font-family: Georgia, 'Times New Roman', serif;
     overflow-x: clip;
     width: 100%;
-    max-width: 100%
-}
-
-html {
-    overflow-x: clip;
     max-width: 100%
 }
 
@@ -83,13 +79,49 @@ section {
     white-space: nowrap
 }
 
-/* gradiente superior/inferior entre secciones */
-#araki,
-#texto,
-footer,
+/* =====================================================================
+   FUNDIDO ENTRE SECCIONES (efecto niebla, como en la web GRIS)
+   1) mask-image: hace transparente el borde de la sección
+   2) margin-top negativo: la sección de abajo sube y queda DEBAJO
+   3) z-index descendente: la de arriba se ve por encima de la de abajo
+   4) padding extra: el contenido no cae en la zona transparente
+   Solo se desvanece el borde que toca otra sección (nunca dos a la vez
+   sobre el mismo borde, o se vería una franja del color del body).
+   ===================================================================== */
+#hero {
+    z-index: 6
+}
+
+#araki {
+    z-index: 5;
+    /* desde el héroe negro y hacia #texto */
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent)
+}
+
+#texto {
+    z-index: 4;
+    margin-top: calc(var(--fade)*-1);
+    /* sube bajo #araki; solo fundido inferior */
+    -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent)
+}
+
 #partes {
-    -webkit-mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
-    mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent)
+    z-index: 3;
+    margin-top: calc(var(--fade)*-1)
+}
+
+/* sube bajo #texto; sin máscara (negro sobre negro) */
+#infl {
+    z-index: 2
+}
+
+footer {
+    z-index: 5;
+    /* aparece desde #infl negro */
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--fade));
+    mask-image: linear-gradient(transparent, #000 var(--fade))
 }
 
 #hero::after {
@@ -108,7 +140,7 @@ footer,
     -webkit-mask-image: none
 }
 
-/* PH: placeholders (sustituir por imágenes reales en IMG) */
+/* PH: placeholders */
 .ph {
     background: var(--b, #333) center/cover no-repeat;
     display: grid;
@@ -137,7 +169,6 @@ footer,
     opacity: 0;
     will-change: transform, opacity;
     background-image: url("../img/jjbafondo.png");
-
     background-size: cover;
     background-blend-mode: difference
 }
@@ -178,7 +209,7 @@ footer,
 /* ARAKI */
 #araki {
     min-height: 100vh;
-    padding: calc(var(--gap)*2 + 120px) var(--gap);
+    padding: calc(var(--gap)*2 + 120px) var(--gap) calc(var(--gap)*2 + 120px + var(--fade));
     background: var(--paper);
     color: #111;
     display: grid;
@@ -244,20 +275,10 @@ footer,
     font: 600 .95rem/1.5 system-ui
 }
 
-/* .box {
-            border: 1.5px solid #111;
-            border-radius: 10px;
-            padding: 1.5rem
-        } */
-
-
-/************PRUEBAS****************/
-
-
 .box {
     border: 1.5px solid #111;
     border-radius: 10px;
-    padding: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1.25rem, 3vw, 2rem)
 }
 
 #araki .box p {
@@ -266,32 +287,27 @@ footer,
     hyphens: auto;
     -webkit-hyphens: auto;
     max-width: 65ch;
-    color: #222;
+    color: #222
 }
 
 #araki .box p+p {
-    margin-top: 1.25em;
+    margin-top: 1.25em
 }
 
 #araki .box p:first-of-type::first-line {
-    font-weight: 600;
+    font-weight: 600
 }
 
 #araki .box p:first-of-type {
-    padding-bottom: .25em;
+    padding-bottom: .25em
 }
-
-
-
-
-/***************************/
 
 /* TEXTO letras */
 #texto {
     min-height: 100vh;
     display: grid;
     place-items: center;
-    padding: calc(var(--gap)*2 + 80px) var(--gap);
+    padding: calc(var(--gap)*2 + 80px + var(--fade)) var(--gap) calc(var(--gap)*2 + 80px + var(--fade));
     background: var(--paper);
     color: #111
 }
@@ -308,9 +324,6 @@ footer,
     white-space: nowrap
 }
 
-/**PRUEBA TEXTO**/
-
-
 #texto>.tbg {
     position: absolute;
     inset: 0;
@@ -324,10 +337,7 @@ footer,
     inset: -15% 0;
     opacity: 0;
     will-change: transform, opacity;
-    background:
-        radial-gradient(circle at 20% 30%, #fff 0 18%, transparent 19%),
-        repeating-conic-gradient(#fff 0 12deg, #111 12deg 24deg),
-        repeating-radial-gradient(circle at 60% 40%, #fff 0 6px, #000 6px 12px);
+    background: radial-gradient(circle at 20% 30%, #fff 0 18%, transparent 19%), repeating-conic-gradient(#fff 0 12deg, #111 12deg 24deg), repeating-radial-gradient(circle at 60% 40%, #fff 0 6px, #000 6px 12px);
     background-size: 140px 140px, 220px 220px, 100% 100%;
     background-blend-mode: difference
 }
@@ -336,11 +346,8 @@ footer,
     background-size: cover;
     background-position: left center;
     background-repeat: no-repeat;
-    background-blend-mode: normal;
+    background-blend-mode: normal
 }
-
-/****************/
-
 
 #texto .c {
     display: inline-block;
@@ -350,7 +357,7 @@ footer,
 /* PARTES */
 #partes {
     background: #000;
-    padding: calc(var(--gap)*2 + 100px) 0
+    padding: calc(var(--gap)*2 + 100px + var(--fade)) 0 calc(var(--gap)*2 + 100px)
 }
 
 #partes h2,
@@ -616,6 +623,7 @@ footer,
     background: #f5f1e8;
     color: #111;
     overflow-y: auto;
+    overflow-x: hidden;
     transform: translateY(100%);
     transition: transform .7s cubic-bezier(.7, 0, .2, 1);
     visibility: hidden
@@ -624,10 +632,6 @@ footer,
 #modal.on {
     transform: none;
     visibility: visible
-}
-
-#modal {
-    overflow-x: hidden
 }
 
 #modal .x {
@@ -647,17 +651,16 @@ footer,
 #modal .in {
     padding: calc(var(--gap)*1.5) var(--gap);
     max-width: 1300px;
-    margin: auto
+    margin: auto;
+    width: 100%;
+    position: relative;
+    z-index: 1
 }
 
 .mtop {
     display: grid;
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: var(--gap)
-}
-
-#modal .in {
-    width: 100%
 }
 
 .mtop p,
@@ -669,8 +672,6 @@ footer,
     aspect-ratio: 2/3;
     border-radius: 6px
 }
-
-/***************MODIFICADO DE MODALES************************/
 
 .mtop .cover.has-img {
     aspect-ratio: auto;
@@ -693,13 +694,6 @@ footer,
     background: center/cover no-repeat;
     pointer-events: none
 }
-
-#modal .in {
-    position: relative;
-    z-index: 1
-}
-
-/**************************************/
 
 .mtop .box {
     display: flex;
@@ -729,9 +723,9 @@ footer,
     gap: var(--gap)
 }
 
-.gal > img {
+.gal>img {
     padding: 0 !important;
-    margin: 0 !important;
+    margin: 0 !important
 }
 
 .gal .ph {
@@ -785,9 +779,12 @@ footer {
     font-weight: 700
 }
 
-
-
 @media(max-width:800px) {
+    :root {
+        --fade: 90px
+    }
+
+    /* fundido más corto en móvil (todas las máscaras y rellenos lo usan) */
     #tbg-in.img {
         background-position: 16% center
     }
@@ -802,14 +799,14 @@ footer {
 
     .mtop .cover {
         width: min(70vw, 320px);
-        margin: 0 auto
+        margin: 0 auto;
+        max-height: 60vh
     }
 
     .mtop .box {
         padding: 1.1rem
     }
 
-    
     #modal .rv.l,
     #modal .rv.r {
         transform: translateY(40px)
@@ -830,20 +827,8 @@ footer {
     }
 
     #araki,
-    #texto,
-    #partes,
-    footer {
-        -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent);
-        mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent)
-    }
-
-    #araki,
     .mtop {
         grid-template-columns: minmax(0, 1fr)
-    }
-
-    .mtop .cover {
-        max-height: 60vh
     }
 
     #bars {
