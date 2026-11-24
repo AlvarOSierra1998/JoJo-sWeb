@@ -163,7 +163,7 @@ const MODALES = [
 
             `
         ],
-        galeria: ['img/modal-galeriaJLA-9.webp','img/modal-galeriaJLA-10.webp','img/modal-galeriaJLA-11.webp']
+        galeria: ['img/modal-galeriaJLA-9.webp', 'img/modal-galeriaJLA-10.webp', 'img/modal-galeriaJLA-11.webp']
     }
 ];
 
@@ -315,3 +315,149 @@ function update() {
 }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update) } }, { passive: true });
 addEventListener('resize', update); update();
+
+/*********************STANDS BOCETOS********************* */
+
+/* =====================================================================
+   SECCIONES NUEVAS: BOCETOS (scroll diagonal) y STANDS (scroll horizontal)
+   Las dos son "pinned": la sección es alta, su contenido queda fijo (sticky)
+   y el scroll vertical mueve el contenido. Con suavizado (inercia).
+   ===================================================================== */
+(() => {
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const pad = n => String(n).padStart(2, '0');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* progreso 0..1 dentro de una sección alta con hijo sticky */
+    const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)) };
+
+    /* motor: lleva "cur" suavemente hacia el progreso real y llama a draw(cur) */
+    function run(sec, n, draw, measure) {
+        const tgt = () => prog(sec) * (n - 1);
+        measure(); let cur = tgt(), raf = 0;
+        const step = () => {
+            const t = tgt(); cur += (t - cur) * .12;
+            if (Math.abs(t - cur) < .0008) { cur = t; raf = 0 } else raf = requestAnimationFrame(step);
+            draw(cur)
+        };
+        addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(step) }, { passive: true });
+        addEventListener('resize', () => { measure(); draw(cur = tgt()) });
+        draw(cur);
+        /* ir a la posición i (botones, teclado, clic) */
+        return { goto: i => scrollTo({ top: scrollY + sec.getBoundingClientRect().top + clamp(i, 0, n - 1) / (n - 1) * (sec.offsetHeight - innerHeight), behavior: 'smooth' }) };
+    }
+
+    /* ============================ BOCETOS ============================ */
+    function bocetos() {
+        const sec = $('#bocetos'); if (!sec || reduce) return;
+        const items = $$('.bc-item', sec), n = items.length, stage = $('.bc-stage', sec),
+            title = $('.bc-title', sec), desc = $('.bc-desc', sec), now = $('.bc-now', sec), bar = $('.bc-bar i', sec);
+        $('.bc-tot', sec).textContent = pad(n);
+        let dx = 0, dy = 0, active = -1, tm;
+        const measure = () => {
+            const m = innerWidth < 800;
+            dx = stage.clientWidth * (m ? .3 : .36);   /* recorrido horizontal entre obras */
+            dy = stage.clientHeight * (m ? .24 : .3);  /* recorrido vertical (diagonal) */
+            sec.style.height = ((n - 1) * 85 + 100) + 'vh'
+        };
+        const setInfo = i => {
+            const put = () => {
+                title.textContent = $('.bc-cap-title', items[i]).textContent;
+                desc.textContent = $('.bc-cap-desc', items[i]).textContent;
+                now.textContent = pad(i + 1);
+                title.classList.remove('bc-out'); desc.classList.remove('bc-out')
+            };
+            items.forEach((li, k) => k === i ? li.setAttribute('data-active', '') : li.removeAttribute('data-active'));
+            if (active === -1) return put();
+            title.classList.add('bc-out'); desc.classList.add('bc-out');
+            clearTimeout(tm); tm = setTimeout(put, 220)
+        };
+        const draw = t => {
+            items.forEach((li, i) => {
+                const d = i - t, a = Math.abs(d);
+                /* siguiente: abajo-derecha, pequeño. anterior: arriba-izquierda, se desvanece */
+                const s = d >= 0 ? Math.max(.3, 1 - d * .5) : Math.max(.3, 1 + d * .5);
+                const o = d >= 0 ? clamp(1 - d * .62) : clamp(1 + d * 1.5);
+                li.style.transform = `translate(-50%,-50%) translate3d(${d * dx}px,${d * dy}px,0) scale(${s}) rotateY(calc(var(--mx) * 6deg)) rotateX(calc(var(--my) * -5deg))`;
+                li.style.opacity = o;
+                li.style.visibility = o < .01 ? 'hidden' : 'visible';
+                li.style.zIndex = 100 - Math.round(a * 10);
+                li.style.setProperty('--dim', (clamp(a) * .6).toFixed(3))
+            });
+            const idx = clamp(Math.round(t), 0, n - 1);
+            if (idx !== active) { setInfo(idx); active = idx }
+            bar.style.transform = `scaleX(${n > 1 ? t / (n - 1) : 1})`
+        };
+        const eng = run(sec, n, draw, measure);
+        items.forEach((li, i) => li.addEventListener('click', () => i !== active && eng.goto(i)));
+        /* ratón: ligera inclinación 3D del marco */
+        sec.addEventListener('pointermove', e => {
+            const r = sec.getBoundingClientRect();
+            stage.style.setProperty('--mx', (((e.clientX - r.left) / r.width - .5) * 2).toFixed(3));
+            stage.style.setProperty('--my', (((e.clientY - r.top) / r.height - .5) * 2).toFixed(3))
+        })
+    }
+
+    /* ============================ STANDS ============================ */
+    const STAT = ['Poder destructivo', 'Velocidad', 'Alcance', 'Resistencia', 'Precisión', 'Potencial de desarrollo'];
+    const RANK = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+    /* gráfico hexagonal de estadísticas a partir de data-stats="A,A,C,A,A,A" */
+    function radar(el, stats) {
+        const R = 58, c = 100, pt = (j, r) => { const a = (-90 + j * 60) * Math.PI / 180; return [c + r * Math.cos(a), c + r * Math.sin(a)] };
+        const hex = k => [0, 1, 2, 3, 4, 5].map(j => pt(j, R * k / 5).join(',')).join(' ');
+        const rings = [1, 2, 3, 4, 5].map(k => `<polygon class="st-ring" points="${hex(k)}"/>`).join('');
+        const axes = [0, 1, 2, 3, 4, 5].map(j => { const [x, y] = pt(j, R); return `<line class="st-axis" x1="100" y1="100" x2="${x}" y2="${y}"/>` }).join('');
+        const lets = stats.map((s, j) => { const [x, y] = pt(j, R + 20); return `<text class="st-lt" x="${x}" y="${y}">${s}</text>` }).join('');
+        el.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="Estadísticas: ${stats.map((s, j) => STAT[j] + ' ' + s).join(', ')}"><circle class="st-rim" cx="100" cy="100" r="96"/><circle class="st-tick" cx="100" cy="100" r="96"/>${rings}${axes}<polygon class="st-poly"/>${lets}</svg>`;
+        const poly = $('.st-poly', el), v = stats.map((s, j) => { const p = pt(j, R * (RANK[s] || 0) / 5); return [p[0] - c, p[1] - c] });
+        /* k = 0..1: el polígono "crece" desde el centro */
+        return k => { k = k * k * (3 - 2 * k); poly.setAttribute('points', v.map(p => `${c + p[0] * k},${c + p[1] * k}`).join(' ')) }
+    }
+
+    function stands() {
+        const sec = $('#stands'); if (!sec) return;
+        const cards = $$('.st-card', sec), n = cards.length, track = $('.st-track', sec), view = $('.st-viewport', sec),
+            now = $('.st-now', sec), bar = $('.st-bar i', sec), prev = $('.st-prev', sec), next = $('.st-next', sec);
+        $('.st-tot', sec).textContent = pad(n);
+        const rd = cards.map(c => radar($('.st-radar', c), c.dataset.stats.split(',').map(s => s.trim().toUpperCase())));
+        if (reduce) { rd.forEach(f => f(1)); return }
+        const P = cards.map(c => ({ fig: $('.st-fig', c), name: $('.st-name', c), body: $('.st-body', c) }));
+        let cw = 0, step = 0, x0 = 0, idx = 0;
+        const measure = () => {
+            cw = cards[0].offsetWidth;
+            step = cw + (parseFloat(getComputedStyle(track).columnGap) || 0);
+            x0 = (view.clientWidth - cw) / 2;
+            sec.style.height = ((n - 1) * 90 + 100) + 'vh'
+        };
+        const draw = t => {
+            track.style.transform = `translate3d(${x0 - t * step}px,0,0)`;
+            cards.forEach((c, i) => {
+                const d = i - t, a = Math.abs(d), p = P[i];
+                c.style.setProperty('--dim', clamp(a * .55).toFixed(3));
+                p.fig.style.transform = `translate3d(${-d * cw * .07}px,0,0)`;      /* imagen: más lenta */
+                p.name.style.transform = `translate3d(${d * cw * .16}px,0,0)`;      /* título: más rápido */
+                p.body.style.opacity = clamp(1.3 - a * 1.5);
+                p.body.style.transform = `translate3d(0,${a * 24}px,0)`;
+                rd[i](clamp(1.25 - a * 1.4))
+            });
+            idx = clamp(Math.round(t), 0, n - 1);
+            now.textContent = pad(idx + 1);
+            prev.disabled = idx === 0; next.disabled = idx === n - 1;
+            bar.style.transform = `scaleX(${n > 1 ? t / (n - 1) : 1})`
+        };
+        const eng = run(sec, n, draw, measure);
+        prev.addEventListener('click', () => eng.goto(idx - 1));
+        next.addEventListener('click', () => eng.goto(idx + 1));
+        /* teclado: flechas izquierda/derecha cuando la sección está en pantalla */
+        addEventListener('keydown', e => {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.body.classList.contains('lock')) return;
+            const r = sec.getBoundingClientRect();
+            if (r.top > innerHeight * .5 || r.bottom < innerHeight * .5) return;
+            e.preventDefault(); eng.goto(idx + (e.key === 'ArrowRight' ? 1 : -1))
+        })
+    }
+
+    bocetos(); stands()
+})();

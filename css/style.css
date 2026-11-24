@@ -861,3 +861,569 @@ footer {
         transition: none
     }
 }
+
+
+/*****************BOCETOS STANDS*****************/
+/* =====================================================================
+   SECCIONES NUEVAS: BOCETOS (4) y STANDS (5)
+   Usa de style.css: la variable --gap y la clase .sr
+   ===================================================================== */
+#bocetos,
+#stands {
+    --g: var(--gap, clamp(16px, 4vw, 48px));
+    background: #000;
+    color: #f2f2f2;
+    z-index: 1
+}
+
+/* ===================== BOCETOS (scroll diagonal) ===================== */
+#bocetos {
+    height: 600vh
+}
+
+/* JS lo recalcula según nº de bocetos */
+.bc-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    --bw: min(54vw, 640px, 75vh);
+    /* ancho del marco */
+    --bw: min(54vw, 640px, 75svh)
+}
+
+.bc-sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 44%, rgba(255, 232, 180, .16), transparent 70%),
+        radial-gradient(ellipse at 50% 120%, rgba(107, 63, 160, .28), transparent 60%)
+}
+
+.bc-h,
+.st-head h2 {
+    font: 700 clamp(1.4rem, 3vw, 2.4rem)/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: .04em
+}
+
+.bc-h {
+    position: absolute;
+    z-index: 5;
+    top: calc(var(--g)*.9);
+    left: var(--g)
+}
+
+.bc-stage {
+    position: absolute;
+    inset: 0;
+    list-style: none;
+    perspective: 1400px;
+    --mx: 0;
+    --my: 0
+}
+
+.bc-item {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: var(--bw);
+    transform: translate(-50%, -50%);
+    will-change: transform, opacity
+}
+
+.bc-item:not([data-active]) {
+    cursor: pointer
+}
+
+.bc-item figure {
+    position: relative;
+    padding: clamp(6px, .9vw, 12px);
+    background: linear-gradient(135deg, #e0bb62, #7a5416 42%, #ecd488 68%, #8a6120);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .5)
+}
+
+.bc-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5/4;
+    object-fit: cover;
+    background: #e9e2d2;
+    border: 2px solid #000
+}
+
+.bc-item figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: var(--dim, 0);
+    pointer-events: none
+}
+
+/* los figcaption se leen con lector de pantalla; el JS los muestra abajo */
+.bc-item figcaption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap
+}
+
+.bc-info {
+    position: absolute;
+    z-index: 5;
+    left: var(--g);
+    bottom: calc(var(--g)*1.2);
+    width: min(36ch, 40vw)
+}
+
+.bc-kicker {
+    font: 600 .72rem/1.4 system-ui;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: .7rem
+}
+
+.bc-desc {
+    font: .9rem/1.55 system-ui;
+    color: #cfcfcf
+}
+
+.bc-title {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: calc(46% + var(--bw)*.4 + 1.4rem);
+    translate: -50% 0;
+    width: min(90vw, 40ch);
+    text-align: center;
+    font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 Georgia, 'Times New Roman', serif
+}
+
+.bc-title,
+.bc-desc {
+    transition: opacity .25s
+}
+
+.bc-out {
+    opacity: 0
+}
+
+.bc-meta {
+    position: absolute;
+    z-index: 5;
+    right: var(--g);
+    top: calc(var(--g)*.9);
+    font: 600 .8rem system-ui;
+    letter-spacing: .2em
+}
+
+.bc-bar,
+.st-bar {
+    position: absolute;
+    z-index: 6;
+    left: var(--g);
+    right: var(--g);
+    bottom: calc(var(--g)*.5);
+    height: 2px;
+    background: rgba(255, 255, 255, .15)
+}
+
+.bc-bar i,
+.st-bar i {
+    display: block;
+    height: 100%;
+    background: #e8337f;
+    transform-origin: left;
+    transform: scaleX(0)
+}
+
+/* ===================== STANDS (scroll horizontal) ===================== */
+#stands {
+    height: 400vh
+}
+
+.st-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    --cw: min(92vw, 1240px);
+    --ch: min(76vh, 700px);
+    --ch: min(76svh, 700px)
+}
+
+.st-head {
+    position: absolute;
+    z-index: 6;
+    top: calc(var(--g)*.8);
+    left: var(--g);
+    right: var(--g);
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.st-nav {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    font: 600 .8rem system-ui;
+    letter-spacing: .2em
+}
+
+.st-nav button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+.st-nav button:hover,
+.st-nav button:focus-visible {
+    background: #fff;
+    color: #000
+}
+
+.st-nav button:disabled {
+    opacity: .3;
+    cursor: default;
+    background: transparent;
+    color: #fff
+}
+
+.st-viewport {
+    width: 100%;
+    margin-top: clamp(1.5rem, 5vh, 3.5rem)
+}
+
+.st-track {
+    list-style: none;
+    display: flex;
+    gap: 4vw;
+    width: max-content;
+    will-change: transform
+}
+
+.st-card {
+    container-type: inline-size;
+    position: relative;
+    flex: 0 0 var(--cw);
+    height: var(--ch);
+    background: #f4f0e6;
+    color: #111;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .6)
+}
+
+.st-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: #000;
+    opacity: var(--dim, 0);
+    pointer-events: none
+}
+
+.st-n {
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    font: 900 clamp(2rem, 8cqw, 6rem)/1 Impact, 'Arial Black', sans-serif;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(0, 0, 0, .35)
+}
+
+.st-fig {
+    position: absolute;
+    left: 0;
+    bottom: -3%;
+    width: 48%;
+    height: 103%;
+    margin: 0;
+    will-change: transform
+}
+
+.st-fig img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left bottom
+}
+
+.st-name {
+    position: absolute;
+    z-index: 2;
+    left: 30%;
+    top: 17%;
+    font: 900 clamp(2.4rem, 9cqw, 8rem)/.88 Impact, 'Arial Black', system-ui, sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: -.01em;
+    will-change: transform, opacity
+}
+
+.st-body {
+    position: absolute;
+    z-index: 2;
+    left: 38%;
+    right: 5%;
+    top: 45%;
+    will-change: transform, opacity
+}
+
+.st-desc {
+    font: 400 clamp(.82rem, 1.35cqw, 1.02rem)/1.6 system-ui;
+    max-width: 62ch;
+    color: #2a2a2a
+}
+
+.st-user {
+    margin-top: 1.6cqw;
+    font: 700 clamp(1.1rem, 2.6cqw, 1.8rem)/1.1 Georgia, 'Times New Roman', serif
+}
+
+.st-radar {
+    position: absolute;
+    z-index: 2;
+    right: 3%;
+    bottom: 5%;
+    width: clamp(110px, 17cqw, 210px);
+    aspect-ratio: 1
+}
+
+.st-radar svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible
+}
+
+.st-rim {
+    fill: #fff;
+    stroke: #b8902f;
+    stroke-width: 6
+}
+
+.st-tick {
+    fill: none;
+    stroke: #f2d98a;
+    stroke-width: 6;
+    stroke-dasharray: 1.5 1.5
+}
+
+.st-ring {
+    fill: none;
+    stroke: rgba(0, 0, 0, .28);
+    stroke-width: .8
+}
+
+.st-axis {
+    stroke: rgba(0, 0, 0, .35);
+    stroke-width: .8;
+    stroke-dasharray: 2 2
+}
+
+.st-poly {
+    fill: rgba(63, 163, 224, .55);
+    stroke: #2a86c0;
+    stroke-width: 1.4
+}
+
+.st-lt {
+    font: 700 15px system-ui;
+    fill: #d6212a;
+    text-anchor: middle;
+    dominant-baseline: central
+}
+
+.st-hint {
+    position: absolute;
+    z-index: 6;
+    left: var(--g);
+    bottom: calc(var(--g)*.5 + 14px);
+    font: .7rem system-ui;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    opacity: .6
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:800px) {
+    .bc-sticky {
+        --bw: min(80vw, 62vh);
+        --bw: min(80vw, 62svh)
+    }
+
+    .bc-info {
+        width: calc(100% - var(--g)*2);
+        bottom: calc(var(--g)*1.4)
+    }
+
+    .bc-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+    }
+
+    .st-sticky {
+        --cw: 90vw;
+        --ch: min(78vh, 700px);
+        --ch: min(78svh, 700px)
+    }
+
+    .st-fig {
+        left: 8%;
+        width: 70%;
+        height: 53%;
+        top: 0;
+        bottom: auto
+    }
+
+    .st-fig img {
+        object-position: center bottom
+    }
+
+    .st-name {
+        left: 6%;
+        top: 40%;
+        font-size: clamp(1.8rem, 13.5cqw, 4rem)
+    }
+
+    .st-body {
+        left: 6%;
+        right: 6%;
+        top: 56%
+    }
+
+    .st-desc {
+        font-size: .82rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden
+    }
+
+    .st-user {
+        margin-top: .6rem;
+        font-size: 1.05rem
+    }
+
+    .st-radar {
+        width: 24cqw;
+        right: 4%;
+        bottom: 3%
+    }
+
+    .st-n {
+        font-size: 12cqw
+    }
+}
+
+/* movimiento reducido: sin pin ni transformaciones, contenido en lista/slider simple */
+@media(prefers-reduced-motion:reduce) {
+
+    #bocetos,
+    #stands {
+        height: auto !important
+    }
+
+    .bc-sticky {
+        position: relative;
+        height: auto;
+        padding: calc(var(--g)*3) var(--g)
+    }
+
+    .bc-stage {
+        position: static;
+        display: grid;
+        gap: 2rem;
+        justify-items: center;
+        perspective: none
+    }
+
+    .bc-item {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important
+    }
+
+    .bc-item figcaption {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        white-space: normal;
+        margin-top: .8rem;
+        text-align: center
+    }
+
+    .bc-h,
+    .bc-info,
+    .bc-title,
+    .bc-meta,
+    .bc-bar {
+        position: static;
+        translate: none;
+        width: auto
+    }
+
+    .bc-title,
+    .bc-meta,
+    .bc-bar {
+        display: none
+    }
+
+    .st-sticky {
+        position: relative;
+        height: auto;
+        overflow: visible;
+        padding: calc(var(--g)*3) 0
+    }
+
+    .st-head {
+        position: static;
+        padding: 0 var(--g) 1rem
+    }
+
+    .st-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory
+    }
+
+    .st-track {
+        transform: none !important;
+        padding: 0 4vw
+    }
+
+    .st-card {
+        scroll-snap-align: center
+    }
+
+    .st-nav,
+    .st-bar,
+    .st-hint {
+        display: none
+    }
+}
