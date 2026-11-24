@@ -949,7 +949,7 @@ footer {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 5/4;
+    aspect-ratio: 3/4;
     object-fit: cover;
     background: #e9e2d2;
     border: 2px solid #000
@@ -998,11 +998,12 @@ footer {
     position: absolute;
     z-index: 5;
     left: 50%;
-    top: calc(46% + var(--bw)*.4 + 1.4rem);
+    top: calc(56% + var(--bw)*.4 + 1.4rem);
     translate: -50% 0;
     width: min(90vw, 40ch);
     text-align: center;
-    font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 Georgia, 'Times New Roman', serif
+    font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 Georgia, 'Times New Roman', serif;
+    color: rgb(0, 0, 0);
 }
 
 .bc-title,
