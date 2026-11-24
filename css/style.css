@@ -1337,6 +1337,9 @@ footer {
     .st-n {
         font-size: 12cqw
     }
+    .bc-title{
+        color: white;
+    }
 }
 
 /* movimiento reducido: sin pin ni transformaciones, contenido en lista/slider simple */
