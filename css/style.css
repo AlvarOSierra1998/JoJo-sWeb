@@ -737,7 +737,7 @@ footer {
 footer {
     position: relative;
     background: var(--paper);
-    color: #111;
+    color: #111111;
     padding: calc(var(--gap)*2 + 120px) var(--gap) 160px;
     overflow: hidden
 }
@@ -1430,4 +1430,18 @@ footer {
     .st-hint {
         display: none
     }
+}
+.tortuga {
+    position: relative; /* Necesario para que la tortuga se ubique respecto a este elemento */
+    display: inline-block; /* Evita que el contenedor ocupe todo el ancho de la pantalla */
+}
+
+.tortuga:hover::after {
+    content: "🐢";
+    position: absolute;
+    left: 105%; /* La coloca justo a la derecha del elemento */
+    top: 50%;
+    transform: translateY(-50%); /* La centra verticalmente */
+    font-size: 1.2rem; /* Opcional: ajusta el tamaño del emoji */
+    cursor: pointer;
 }
