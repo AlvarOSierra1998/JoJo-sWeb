@@ -182,7 +182,39 @@ FONDOS[8] = 'img/modal-galeriaJLA-8.webp';
 
 const LOGOS = []; /* logo de cada parte: LOGOS[0]='img/parte1.webp', ... (vacío = logo general) */
 const LOGO = document.getElementById('logoimg').src;
-const INFL = [['Moda'], ['Escultura'], ['Cine'], ['Pintura'], ['Música']];
+/* ===== INFLUENCIAS: contenido de cada barra. Todo es opcional: vacío = placeholder ===== */
+const INFL = [
+    {
+        titulo: 'Moda',
+        portada: 'img/gucciref.jpg',     /* imagen de la barra cerrada (vertical, motivo centrado) */
+        imagenes: [                              /* las 4 imágenes de la cuadrícula al abrir (2x2) */
+            'img/gyroversc.jpg', 'img/brunogucci.jpg',
+            'img/rohangucci.png', 'img/versace.jpg', 
+        ],
+        descripcion: [                           /* un elemento = un párrafo (admite HTML: <b>, <a>...) */
+            'La moda de revista, el modelaje y marca el estilo de Araki: sus personajes posan como modelos de revista, con vestuario muy cuidado y poses imposibles.',
+            'Esta influencia lo ha llevado a colaborar con firmas como Gucci, Versace ademas de  exponer en el Museo del Louvre.'
+        ]
+    },
+    {
+        titulo: 'Escultura',
+        portada: 'img/gulianoesc.png',
+        imagenes: ['img/gulianoesc.png', 'img/diojjba.webp','img/piedadesc.webp', 'img/jjbagw.webp'],
+        descripcion: ['Para Araki el arte clásico y las anatomías estilizadas además de las poses dramáticas en sus personajes, son de lo más caracteristico e importante en su obra, es más, en la parte 5 <i> Golden Wind </i> hay muchisima influencia clásica y renacentista puesto que es en Italia']
+    },
+    {
+        titulo: 'Pintura',
+        portada: 'img/infl-pintura-barra.webp',
+        imagenes: ['img/infl-pintura-1.webp', 'img/infl-pintura-2.webp', 'img/infl-pintura-3.webp', 'img/infl-pintura-4.webp'],
+        descripcion: ['Su uso de colores atrevidos y cambiantes convierte cada ilustración en una obra con identidad propia. <i>(Texto de ejemplo)</i>']
+    },
+    {
+        titulo: 'Música',
+        portada: 'img/infl-musica-barra.webp',
+        imagenes: ['img/infl-musica-1.webp', 'img/infl-musica-2.webp', 'img/infl-musica-3.webp', 'img/infl-musica-4.webp'],
+        descripcion: ['Muchos Stands toman su nombre de bandas y canciones de rock y pop occidental, un homenaje constante en toda la obra. <i>(Texto de ejemplo)</i>']
+    }
+];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ph = (i, t, k) => `<div class="ph ${k || ''}" style="--b:hsl(${i * 47 % 360} 45% 32%)">${t}</div>`;
@@ -239,10 +271,20 @@ addEventListener('keydown', e => e.key === 'Escape' && closeModal());
 const bars = $('#bars');
 INFL.forEach((n, i) => {
     const b = document.createElement('li'); b.className = 'bar';
-    b.innerHTML = `<div class="face ph" aria-hidden="true" style="--b:hsl(${i * 70 + 300} 30% 22%)"></div><div class="lbl" aria-hidden="true">${n[0]}</div><button type="button" class="bbtn" aria-expanded="false" aria-label="Abrir influencia: ${n[0]}"></button>
+    /* 4 imágenes de la cuadrícula: una ruta o { src, alt } */
+    const imgs = (n.imagenes && n.imagenes.length) ? n.imagenes.slice(0, 4) : [null, null, null, null];
+    const grid = imgs.map((it, k) => {
+        const src = it && it.src || it, alt = it && it.alt || `${n.titulo}: imagen ${k + 1}`;
+        return src ? `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">` : ph(i * 4 + k, 'Img ' + (k + 1))
+    }).join('');
+    const desc = (n.descripcion && n.descripcion.length) ? n.descripcion : [`DESCRIPCIÓN de la influencia de ${n.titulo.toLowerCase()} en JoJo's.`];
+    const face = n.portada
+        ? `<div class="face" aria-hidden="true" style="background:url('${n.portada}') center/cover no-repeat"></div>`
+        : `<div class="face ph" aria-hidden="true" style="--b:hsl(${i * 70 + 300} 30% 22%)"></div>`;
+    b.innerHTML = `${face}<div class="lbl" aria-hidden="true">${n.titulo}</div><button type="button" class="bbtn" aria-expanded="false" aria-label="Abrir influencia: ${n.titulo}"></button>
  <button class="x" aria-label="Cerrar">✕</button>
- <div class="open"><div class="grid4">${[0, 1, 2, 3].map(k => ph(i * 4 + k, 'Img ' + (k + 1))).join('')}</div>
- <article class="desc"><h3>${n[0]}</h3><p>DESCRIPCIÓN de la influencia de ${n[0].toLowerCase()} en JoJo's.</p></article></div>`;
+ <div class="open"><div class="grid4">${grid}</div>
+ <article class="desc"><h3>${n.titulo}</h3>${desc.map(t => `<p>${t}</p>`).join('')}</article></div>`;
     b.onclick = e => { if (!b.classList.contains('open')) { $$('.bar').forEach(o => { o !== b && o.classList.add('shrink', 'sib') }); b.classList.add('open'); $('.bbtn', b).setAttribute('aria-expanded', 'true') } };
     $('.x', b).onclick = e => { e.stopPropagation(); $$('.bar').forEach(o => o.classList.remove('open', 'shrink', 'sib')); $$('.bbtn').forEach(x => x.setAttribute('aria-expanded', 'false')) };
     bars.append(b)
