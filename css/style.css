@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital@0;1&family=Bungee&family=Mogra&display=swap');
 :root {
     --bg: #000;
     --fg: #f2f2f2;
@@ -185,7 +186,10 @@ footer {
     display: grid;
     place-items: center;
     text-align: center;
-    will-change: transform, opacity
+    will-change: transform, opacity;
+    
+    
+    
 }
 
 #logoimg {
@@ -193,7 +197,10 @@ footer {
     height: auto;
     display: block;
     margin: auto;
-    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .6))
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .6));
+    
+
+    
 }
 
 #cue {
@@ -874,7 +881,10 @@ footer {
     --g: var(--gap, clamp(16px, 4vw, 48px));
     background: #000;
     color: #f2f2f2;
-    z-index: 1
+    z-index: 1;
+   
+    
+    
 }
 
 /* ===================== BOCETOS (scroll diagonal) ===================== */
@@ -998,13 +1008,25 @@ footer {
 .bc-title {
     position: absolute;
     z-index: 5;
-    left: 50%;
-    top: calc(56% + var(--bw)*.4 + 1.4rem);
+    left: 15%;
+    top: calc(6% + var(--bw)*.4 + 1.4rem);
     translate: -50% 0;
     width: min(90vw, 40ch);
     text-align: center;
-    font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 Georgia, 'Times New Roman', serif;
-    color: rgb(0, 0, 0);
+    font: 700 clamp(1.1rem, 2.2vw, 1.7rem)/1.2 Bungee, "Arimo", sans-serif;
+    color: rgb(255, 255, 255);
+    
+}
+.bc-title:hover::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    translate: -50% 0;
+    width: 100px;
+    height: 2px;
+    background: #e8337f;
+    
 }
 
 .bc-title,
@@ -1047,7 +1069,8 @@ footer {
 
 /* ===================== STANDS (scroll horizontal) ===================== */
 #stands {
-    height: 400vh
+    height: 400vh;
+    
 }
 
 .st-sticky {
@@ -1341,6 +1364,8 @@ footer {
 
     .bc-title {
         color: white;
+        left: 50%;
+        top: calc(56% + var(--bw)*.4 + 1.4rem);
     }
 }
 
