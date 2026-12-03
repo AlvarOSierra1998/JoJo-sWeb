@@ -189,30 +189,43 @@ const INFL = [
         portada: 'img/gucciref.jpg',     /* imagen de la barra cerrada (vertical, motivo centrado) */
         imagenes: [                              /* las 4 imágenes de la cuadrícula al abrir (2x2) */
             'img/gyroversc.jpg', 'img/brunogucci.jpg',
-            'img/rohangucci.png', 'img/versace.jpg', 
+            'img/rohangucci.png', 'img/versace.jpg',
         ],
         descripcion: [                           /* un elemento = un párrafo (admite HTML: <b>, <a>...) */
-            'La moda de revista, el modelaje y marca el estilo de Araki: sus personajes posan como modelos de revista, con vestuario muy cuidado y poses imposibles.',
-            'Esta influencia lo ha llevado a colaborar con firmas como Gucci, Versace ademas de  exponer en el Museo del Louvre.'
+            `La moda es una de las grandes pasiones de Araki y se nota en cada página de JoJo. Sus personajes no se limitan a luchar: posan como modelos de revista, con siluetas muy estilizadas, un vestuario cuidado hasta el último detalle y un uso del color tan atrevido como el de una pasarela. Entre sus referentes confiesa admirar a diseñadores como <b>Christian Dior</b> y <b>Gianni Versace</b>.`,
+            `Muchas de sus viñetas y portadas parten de editoriales de moda y de las ilustraciones de los años 80, como las del ilustrador <b>Tony Viramontes</b>. De ahí nacen las famosas «JoJo poses»: torsos retorcidos, manos junto al rostro y miradas desafiantes que parecen sacadas de una sesión de fotos. En <i>Golden Wind</i>, ambientada en Italia, esa huella es especialmente visible, con homenajes a catálogos de Versace.`,
+            `Esa mirada de moda ha acabado cruzando a la realidad: Araki ha colaborado con <b>Gucci</b>, para quien dibujó ilustraciones con sus personajes, y su obra ha llegado hasta el <b>Museo del Louvre</b> con la historia <i>Rohan au Louvre</i>. Un mangaka cuyo estilo se parece tanto a la alta costura que las marcas de lujo no han tardado en llamar a su puerta.`
         ]
     },
     {
         titulo: 'Escultura',
         portada: 'img/gulianoesc.png',
-        imagenes: ['img/gulianoesc.png', 'img/diojjba.webp','img/piedadesc.webp', 'img/jjbagw.webp'],
-        descripcion: ['Para Araki el arte clásico y las anatomías estilizadas además de las poses dramáticas en sus personajes, son de lo más caracteristico e importante en su obra, es más, en la parte 5 <i> Golden Wind </i> hay muchisima influencia clásica y renacentista puesto que es en Italia']
+        imagenes: ['img/gulianoesc.png', 'img/diojjba.webp', 'img/piedadesc.webp', 'img/jjbagw.webp'],
+        descripcion: [
+            `Para Araki el arte clásico es el esqueleto de su estilo. Las anatomías estilizadas, las mandíbulas marcadas, los músculos desarrollados y los rasgos fuertes de sus personajes recuerdan a las obras maestras de los museos italianos. Incluso se ha comparado el aspecto de <b>Giorno</b> con el <i>David</i> de <b>Michelangelo</b>.`,
+            `Esa herencia se ve sobre todo en las poses. Los cuerpos giran sobre sí mismos con un equilibrio imposible, como las figuras del Renacimiento, y los fans acabaron bautizando esa forma de posar como «<i>JoJo dachi</i>». No es casualidad: Araki ha recurrido a libros de arte sobre Michelangelo para entender las proporciones del cuerpo humano y llevarlas a su manga.`,
+            `La parte 5, <i>Golden Wind</i>, es donde esta influencia brilla más, porque la historia transcurre en Italia, la cuna del arte renacentista. Obras como la <i>Piedad</i> o el retrato de Giuliano de’ Medici, ambas de Michelangelo, ayudan a entender ese lenguaje de cuerpos monumentales y gestos solemnes que Araki convierte en acción.`
+        ]
     },
     {
         titulo: 'Pintura',
-        portada: 'img/infl-pintura-barra.webp',
-        imagenes: ['img/infl-pintura-1.webp', 'img/infl-pintura-2.webp', 'img/infl-pintura-3.webp', 'img/infl-pintura-4.webp'],
-        descripcion: ['Su uso de colores atrevidos y cambiantes convierte cada ilustración en una obra con identidad propia. <i>(Texto de ejemplo)</i>']
+        portada: 'img/pintura-1.jpg',
+        imagenes: ['img/viramont-1.webp', 'img/viramont-2.webp', 'img/viramont.webp', 'img/viramont-6.webp'],
+        descripcion: [
+            `La pintura y la ilustración han alimentado el lenguaje visual de Araki. Uno de sus referentes más claros es <b>Tony Viramontes</b>, ilustrador de moda de los años 80 de trazo expresivo y colores intensos. Varias escenas de los primeros años de JoJo parten de sus dibujos: la fotografía de Dio mostrando la marca de los Joestar se basa en una ilustración de 1985, y el sombrero y el pañuelo de Kars proceden de otra de 1981.`,
+            `Su mirada llega también a la pintura clásica y moderna. Algunos análisis ven en sus colores planos y contrastados una influencia del sintetismo de <b>Gauguin</b>, visible en una pintura creada para su exposición <i>Ripples of Adventure</i>, y la elegancia de la pintura renacentista italiana, con nombres como <b>Botticelli</b>, planea sobre la forma de componer sus personajes.`,
+            `El resultado son viñetas pensadas casi como cuadros: poses dramáticas y expresivas, composiciones que invitan a detenerse a mirar y colores que cambian de una ilustración a otra, como si cada portada fuera un lienzo distinto.`
+        ]
     },
     {
         titulo: 'Música',
-        portada: 'img/infl-musica-barra.webp',
-        imagenes: ['img/infl-musica-1.webp', 'img/infl-musica-2.webp', 'img/infl-musica-3.webp', 'img/infl-musica-4.webp'],
-        descripcion: ['Muchos Stands toman su nombre de bandas y canciones de rock y pop occidental, un homenaje constante en toda la obra. <i>(Texto de ejemplo)</i>']
+        portada: 'img/jimi.jpg',
+        imagenes: ['img/jimi-hendrix-fondo.jpg', 'img/elvis.webp', 'img/king-crimson.webp', 'img/dio.webp'],
+        descripcion: [
+            `La música es la banda sonora invisible de JoJo. Desde la parte 3, muchos Stands toman su nombre de grupos y canciones de rock y pop occidental, un homenaje constante que recorre toda la obra: <b>Stone Free</b> viene de Jimi Hendrix, <b>The Wonder of U</b> de Elvis Presley, <b>Crazy Diamond</b> de Pink Floyd, <b>Highway Star</b> de Deep Purple y <b>King Crimson</b> del grupo británico del mismo nombre.`,
+            `Araki ha comentado que la música forma parte de su proceso creativo y que suele trabajar rodeado de rock para inspirarse. Artistas como Elvis Presley, Jimi Hendrix, King Crimson o Ronnie James Dio, cuyo nombre muchos fans asocian con el del villano, aparecen una y otra vez como guiños para quien conozca sus canciones.`,
+            `Cada nombre es una pequeña pista para el lector atento: conocer la canción o la banda detrás de cada Stand añade una capa extra de significado y convierte la lectura en una especie de playlist ilustrada.`
+        ]
     }
 ];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
