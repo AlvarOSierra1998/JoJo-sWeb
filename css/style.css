@@ -1330,9 +1330,11 @@ footer {
     .st-name {
         left: 6%;
         top: 40%;
-        width: 20%;
+        
         /*font-size: clamp(1.8rem, 13.5cqw, 4rem) 'Arial Black', system-ui, sans-serif;*/
-        font: 900 clamp(2.4rem, 9cqw, 8rem)/.88 Impact, 'Arial Black', system-ui, sans-serif;
+        font: 900 clamp(2rem, 2cqw, 8rem)/.88 Impact, 'Arial Black', system-ui, sans-serif;
+        font-weight: 900;
+       
     }
 
     .st-body {
